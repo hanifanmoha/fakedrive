@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f7f9; color: #1a1a1a; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.label { font-size: 12px; color: #666; text-transform: uppercase; }
+.id { margin: 0; font-family: ui-monospace, monospace; font-size: 32px; letter-spacing: 2px; }
+.count { font-size: 20px; font-weight: 600; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row input { flex: 1; min-width: 0; }
+button, .btn, input, textarea { font: inherit; padding: 8px 12px; border: 1px solid #ccd; border-radius: 6px; background: #fff; color: inherit; }
+button, .btn { cursor: pointer; text-decoration: none; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+.danger { color: #b91c1c; }
+.drop { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 2px dashed #bbc; border-radius: 10px; background: #fff; }
+.drop.active { border-color: #2563eb; background: #eff4ff; }
+.input-notes { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-left: 3px solid #d97706; border-radius: 4px; background: #fff7ed; color: #713f12; font-size: 13px; }
+.input-notes p { margin: 0; }
+textarea { width: 100%; resize: vertical; }
+.error { background: #fee2e2; color: #991b1b; padding: 8px 12px; border-radius: 6px; }
+.note { background: #fef3c7; padding: 8px 12px; border-radius: 6px; }
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.items li { background: #fff; border: 1px solid #dde; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.items .empty { color: #666; text-align: center; }
+.meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #666; word-break: break-all; }
+pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow: auto; background: #f3f4f6; padding: 8px; border-radius: 6px; }
+img { max-width: 100%; max-height: 360px; object-fit: contain; align-self: flex-start; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 8px 16px; border-radius: 20px; }
