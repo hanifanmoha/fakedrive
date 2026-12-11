@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getDefaultDriveId, isValidId } from "@/lib/client";
+import Topbar from "../Topbar";
 
 interface Item {
   id: string;
@@ -166,36 +167,56 @@ export default function DriveView({
 
   if (!valid) {
     return (
-      <main className="wrap">
-        <h1>Invalid drive ID</h1>
-        <p>Drive IDs must be 8 letters or numbers.</p>
-        {error && <div className="error">{error}</div>}
-        <button onClick={goToDefaultDrive}>My drive</button>
-      </main>
+      <>
+        <Topbar />
+        <main className="wrap">
+          <h1 style={{ margin: 0, fontSize: 24 }}>Invalid drive ID</h1>
+          <p style={{ margin: 0, color: "var(--fg-muted)" }}>Drive IDs must be 8 letters or numbers.</p>
+          {error && <div className="error">{error}</div>}
+          <div className="row">
+            <button className="primary" onClick={goToDefaultDrive}>Go to my drive</button>
+          </div>
+        </main>
+      </>
     );
   }
 
   const full = items.length >= MAX;
 
   return (
+    <>
+    <Topbar
+      driveId={driveId}
+      right={
+        <button className="sm ghost" onClick={goToDefaultDrive}>
+          My drive
+        </button>
+      }
+    />
     <main className="wrap">
-      <header>
+      <section className="hero">
         <div>
           <div className="label">Drive</div>
           <h1 className="id">{driveId}</h1>
         </div>
         <div className="count">
-          {items.length}/{MAX}
+          <div className="label">Items</div>
+          <strong>
+            {items.length}/{MAX}
+          </strong>
+          <div className={`meter${full ? " full" : ""}`}>
+            <span style={{ width: `${(items.length / MAX) * 100}%` }} />
+          </div>
         </div>
-      </header>
+      </section>
 
       <div className="row">
         <button
+          className="primary"
           onClick={() => copy(`${location.origin}/${driveId}`, "URL copied")}
         >
           Copy URL
         </button>
-        <button onClick={goToDefaultDrive}>My drive</button>
         <button onClick={refresh}>Refresh</button>
       </div>
 
@@ -258,16 +279,24 @@ export default function DriveView({
       {error && <div className="error">{error}</div>}
       {full && <div className="note">Drive is full. Delete an item to add more.</div>}
 
+      <h2 className="section-title">
+        Files &amp; text
+        <span className="label" style={{ textTransform: "none", letterSpacing: 0 }}>
+          Auto-refreshes
+        </span>
+      </h2>
+
       <ul className="items">
         {loaded && items.length === 0 && <li className="empty">Nothing here yet. Items expire after 1 hour.</li>}
         {items.map((it) => (
           <li key={it.id}>
             <div className="meta">
-              <span>
-                {it.type}
-                {it.filename ? ` · ${it.filename}` : ""} · {fmtSize(it.size)}
+              <span className="meta-main">
+                <span className="badge">{it.type}</span>
+                {it.filename && <span className="filename">{it.filename}</span>}
+                <span>{fmtSize(it.size)}</span>
               </span>
-              <span>{timeLeft(it.createdAt)}</span>
+              <span className="time">{timeLeft(it.createdAt)}</span>
             </div>
             {it.type === "text" && <pre>{it.content}</pre>}
             {it.type === "image" && (
@@ -276,21 +305,26 @@ export default function DriveView({
             )}
             <div className="row">
               {it.type === "text" && (
-                <button onClick={() => copy(it.content || "")}>Copy</button>
+                <button className="sm" onClick={() => copy(it.content || "")}>Copy</button>
               )}
               {it.type !== "text" && (
-                <a className="btn" href={`${api}/items/${it.id}?download=1`}>
+                <a className="btn sm" href={`${api}/items/${it.id}?download=1`}>
                   Download
                 </a>
               )}
-              <button className="danger" onClick={() => remove(it.id)}>
+              <button className="sm danger" onClick={() => remove(it.id)}>
                 Delete
               </button>
             </div>
           </li>
         ))}
       </ul>
-      {toast && <div className="toast">{toast}</div>}
+      {toast && (
+        <div className="toast" role="status">
+          {toast}
+        </div>
+      )}
     </main>
+    </>
   );
 }
