@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { getDefaultDriveId } from "@/lib/client";
+import Topbar from "./Topbar";
 
 export default function Home() {
   const router = useRouter();
@@ -11,5 +12,10 @@ export default function Home() {
     router.replace(`/${getDefaultDriveId()}`);
   }, [router]);
 
-  return <main className="wrap">Opening your drive…</main>;
+  return (
+    <>
+      <Topbar />
+      <main className="wrap center">Opening your drive…</main>
+    </>
+  );
 }
